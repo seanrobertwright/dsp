@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" role="img" aria-labelledby="t d">
+  <title id="t">dsp demo</title>
+  <desc id="d">A terminal where typing cc launches Claude Code with permission prompts skipped, then cx launches Codex, then ge launches Gemini.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0b0f1e"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5fa2"/>
+      <stop offset="0.5" stop-color="#b86bff"/>
+      <stop offset="1" stop-color="#4de1ff"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 17px; }
+      .dim  { fill: #7d86a9; }
+      .txt  { fill: #e6e9f5; }
+      .key  { fill: #4de1ff; font-weight: 700; }
+      .ok   { fill: #5af78e; }
+      .warn { fill: #ffd479; }
+      .pink { fill: #ff5fa2; }
+      .line { opacity: 0; animation: show 22s infinite; }
+      .l1 { animation-delay: 0.4s; } .l2 { animation-delay: 1.4s; } .l3 { animation-delay: 2.2s; }
+      .l4 { animation-delay: 4.4s; } .l5 { animation-delay: 5.2s; } .l6 { animation-delay: 6.0s; }
+      .l7 { animation-delay: 8.2s; } .l8 { animation-delay: 9.0s; } .l9 { animation-delay: 9.8s; }
+      .l10 { animation-delay: 12.0s; } .l11 { animation-delay: 12.8s; } .l12 { animation-delay: 13.6s; }
+      @keyframes show { 0% { opacity: 0; } 1.5% { opacity: 1; } 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .line { animation: none; opacity: 1; } .cursor { animation: none; } }
+    </style>
+  </defs>
+
+  <rect width="860" height="440" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="858" height="438" rx="15" fill="none" stroke="url(#glow)" stroke-opacity="0.55"/>
+  <circle cx="30" cy="28" r="7" fill="#ff5f56"/><circle cx="53" cy="28" r="7" fill="#ffbd2e"/><circle cx="76" cy="28" r="7" fill="#27c93f"/>
+  <text x="430" y="33" text-anchor="middle" class="mono dim" font-size="14">~/projects/my-app  -  dsp</text>
+  <line x1="0" y1="52" x2="860" y2="52" stroke="#ffffff" stroke-opacity="0.07"/>
+
+  <g class="mono">
+    <g class="line l1"><text x="32" y="92"><tspan class="pink">$</tspan> <tspan class="key">cc</tspan></text></g>
+    <g class="line l2"><text x="32" y="118" class="dim">  claude --dangerously-skip-permissions</text></g>
+    <g class="line l3"><text x="32" y="144"><tspan class="ok">  &gt;</tspan> <tspan class="txt">Claude Code</tspan> <tspan class="warn">- bypass permissions on</tspan></text></g>
+
+    <g class="line l4"><text x="32" y="188"><tspan class="pink">$</tspan> <tspan class="key">cx</tspan></text></g>
+    <g class="line l5"><text x="32" y="214" class="dim">  codex --dangerously-bypass-approvals-and-sandbox</text></g>
+    <g class="line l6"><text x="32" y="240"><tspan class="ok">  &gt;</tspan> <tspan class="txt">Codex</tspan> <tspan class="warn">- approvals off, sandbox off</tspan></text></g>
+
+    <g class="line l7"><text x="32" y="284"><tspan class="pink">$</tspan> <tspan class="key">ge</tspan></text></g>
+    <g class="line l8"><text x="32" y="310" class="dim">  gemini --yolo</text></g>
+    <g class="line l9"><text x="32" y="336"><tspan class="ok">  &gt;</tspan> <tspan class="txt">Gemini CLI</tspan> <tspan class="warn">- YOLO mode</tspan></text></g>
+
+    <g class="line l10"><text x="32" y="380"><tspan class="pink">$</tspan> <tspan class="txt">two letters. zero prompts.</tspan></text></g>
+    <g class="line l11"><text x="32" y="406"><tspan class="pink">$</tspan> <tspan class="dim">dsp</tspan><tspan class="key cursor"> _</tspan></text></g>
+  </g>
+</svg>

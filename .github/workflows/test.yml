@@ -1,0 +1,64 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  posix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: |
+          bash -n install.sh
+          if command -v shellcheck >/dev/null; then shellcheck -s bash -S warning install.sh || true; fi
+      - name: Install against stub CLIs
+        run: |
+          export HOME="$(mktemp -d)" SHELL=/bin/bash
+          export DSP_RC="$HOME/.bashrc"   # macOS would otherwise pick ~/.bash_profile
+          stubs="$(mktemp -d)"
+          for b in claude codex kiro-cli; do printf '#!/bin/sh\necho "[%s] $*"\n' "$b" > "$stubs/$b"; chmod +x "$stubs/$b"; done
+          export PATH="$stubs:$PATH"
+          bash install.sh --select cc,cx,kr --yes
+          out="$(bash -c '. "$HOME/.bashrc"; cc hi; cx; kr')"
+          echo "$out"
+          echo "$out" | grep -q '\[claude\] --dangerously-skip-permissions hi'
+          echo "$out" | grep -q '\[codex\] --dangerously-bypass-approvals-and-sandbox'
+          echo "$out" | grep -q '\[kiro-cli\] chat --trust-all-tools'
+          bash install.sh --select cc --yes   # idempotent
+          test "$(grep -c '>>> dsp' "$HOME/.bashrc")" = 1
+          bash install.sh uninstall --yes
+          ! grep -q dsp "$HOME/.bashrc"
+          test ! -d "$HOME/.dsp"
+
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install against stub CLIs
+        run: |
+          $t = Join-Path $env:RUNNER_TEMP 'dsp'; New-Item -ItemType Directory "$t\bin" | Out-Null
+          foreach ($b in 'claude','codex') { Set-Content "$t\bin\$b.cmd" "@echo [$b] %*" -Encoding ASCII }
+          $env:PATH = "$t\bin;$env:PATH"; $env:DSP_HOME = "$t\home"; $env:DSP_PROFILE = "$t\profile.ps1"
+          .\install.ps1 -Select cc,cx -Yes
+          $out = & ${{ matrix.shell }} -NoProfile -Command ". '$t\profile.ps1'; cc hi; cx" | Out-String
+          Write-Host $out
+          if ($out -notmatch '\[claude\] --dangerously-skip-permissions hi') { throw 'cc failed' }
+          if ($out -notmatch '\[codex\] --dangerously-bypass-approvals-and-sandbox') { throw 'cx failed' }
+          .\install.ps1 -Select cc -Yes | Out-Null
+          if (([regex]::Matches((Get-Content "$t\profile.ps1" -Raw), '>>> dsp')).Count -ne 1) { throw 'not idempotent' }
+          .\install.ps1 uninstall -Yes | Out-Null
+          if (Test-Path "$t\home") { throw 'uninstall left files' }

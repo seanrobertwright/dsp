@@ -1,0 +1,14 @@
+# dsp registry - one AI CLI per line, pipe-delimited. Lines starting with # are ignored.
+# id | designator | display name | binary | skip-permissions flags | install hint | docs
+claude|cc|Claude Code|claude|--dangerously-skip-permissions|npm i -g @anthropic-ai/claude-code|https://docs.claude.com/en/docs/claude-code
+codex|cx|OpenAI Codex CLI|codex|--dangerously-bypass-approvals-and-sandbox|npm i -g @openai/codex|https://github.com/openai/codex
+gemini|ge|Gemini CLI|gemini|--yolo|npm i -g @google/gemini-cli|https://github.com/google-gemini/gemini-cli
+copilot|co|GitHub Copilot CLI|copilot|--yolo|npm i -g @github/copilot|https://github.com/github/copilot-cli
+cursor|cu|Cursor Agent|cursor-agent|--force|curl https://cursor.com/install -fsS \| bash|https://cursor.com/cli
+opencode|oc|OpenCode|opencode|--auto|npm i -g opencode-ai|https://opencode.ai
+qwen|qw|Qwen Code|qwen|--yolo|npm i -g @qwen-code/qwen-code|https://github.com/QwenLM/qwen-code
+amp|am|Amp|amp|--dangerously-allow-all|npm i -g @sourcegraph/amp|https://ampcode.com
+aider|ai|Aider|aider|--yes-always|python -m pip install aider-install && aider-install|https://aider.chat
+crush|cr|Crush|crush|--yolo|npm i -g @charmland/crush|https://github.com/charmbracelet/crush
+kimi|ki|Kimi Code CLI|kimi|--yolo|uv tool install kimi-cli|https://github.com/MoonshotAI/kimi-cli
+kiro|kr|Kiro CLI|kiro-cli|chat --trust-all-tools|https://kiro.dev/cli|https://kiro.dev/docs/cli
