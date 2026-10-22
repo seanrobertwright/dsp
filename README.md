@@ -17,7 +17,7 @@
 [![Windows](https://img.shields.io/badge/Windows-PowerShell%205.1%20%7C%207-4de1ff?style=flat-square&logo=windows&logoColor=white)](#-install)
 [![macOS](https://img.shields.io/badge/macOS-bash%20%7C%20zsh-ff5fa2?style=flat-square&logo=apple&logoColor=white)](#-install)
 [![Linux](https://img.shields.io/badge/Linux%20%7C%20WSL-bash%20%7C%20zsh%20%7C%20fish-ffd479?style=flat-square&logo=linux&logoColor=black)](#-install)
-[![CLIs](https://img.shields.io/badge/AI%20CLIs-12-5af78e?style=flat-square)](#-the-shortcuts)
+[![CLIs](https://img.shields.io/badge/AI%20CLIs-13-5af78e?style=flat-square)](#-the-shortcuts)
 
 <img src="assets/demo.svg" alt="Typing cc, cx and ge launches Claude Code, Codex and Gemini with permission prompts off" width="760">
 
@@ -31,6 +31,7 @@ Every agentic CLI has a "stop asking me, just do it" mode, and every one spells 
 claude  --dangerously-skip-permissions
 codex   --dangerously-bypass-approvals-and-sandbox
 gemini  --yolo
+agy     --dangerously-skip-permissions
 copilot --yolo
 cursor-agent --force
 opencode --auto
@@ -134,6 +135,7 @@ Both installers are plain, commented scripts with no dependencies. The only thin
 | **`cc`** | [Claude Code](https://docs.claude.com/en/docs/claude-code) | `claude --dangerously-skip-permissions` | `npm i -g @anthropic-ai/claude-code` |
 | **`cx`** | [OpenAI Codex CLI](https://github.com/openai/codex) | `codex --dangerously-bypass-approvals-and-sandbox` | `npm i -g @openai/codex` |
 | **`ge`** | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `gemini --yolo` | `npm i -g @google/gemini-cli` |
+| **`ag`** | [Antigravity CLI](https://antigravity.google) | `agy --dangerously-skip-permissions` | [antigravity.google](https://antigravity.google) |
 | **`co`** | [GitHub Copilot CLI](https://github.com/github/copilot-cli) | `copilot --yolo` | `npm i -g @github/copilot` |
 | **`cu`** | [Cursor Agent](https://cursor.com/cli) | `cursor-agent --force` | `curl https://cursor.com/install -fsS \| bash` |
 | **`oc`** | [OpenCode](https://opencode.ai) | `opencode --auto` | `npm i -g opencode-ai` |
@@ -144,12 +146,12 @@ Both installers are plain, commented scripts with no dependencies. The only thin
 | **`ki`** | [Kimi Code CLI](https://github.com/MoonshotAI/kimi-cli) | `kimi --yolo` | `uv tool install kimi-cli` |
 | **`kr`** | [Kiro CLI](https://kiro.dev/docs/cli) | `kiro-cli chat --trust-all-tools` | [kiro.dev/cli](https://kiro.dev/cli) |
 
-> **Why these letters?** Mnemonic first, collision-avoidance second. `co` instead of `cp` (that's copy), `ge` instead of `gm` (that's `Get-Member` in PowerShell). Don't like one? Pick your own in the wizard.
+> **Why these letters?** Mnemonic first, collision-avoidance second. `co` instead of `cp` (that's copy), `ge` instead of `gm` (that's `Get-Member` in PowerShell). `ag` is also the silver searcher; the wizard warns if you have it. Don't like one? Pick your own in the wizard.
 
 <details>
 <summary><b>Flag notes</b> (these tools change fast)</summary>
 
-- **Verified against real installs:** Claude Code, Codex, Gemini, Copilot, Cursor Agent, OpenCode and Qwen Code were checked against their own `--help` output (Qwen by confirming it rejects unknown flags but accepts `--yolo`).
+- **Verified against real installs:** Claude Code, Codex, Gemini, Antigravity, Copilot, Cursor Agent, OpenCode and Qwen Code were checked against their own `--help` output (Qwen by confirming it rejects unknown flags but accepts `--yolo`).
 - **From official docs:** Crush (`--yolo`), Amp (`--dangerously-allow-all`) and Aider (`--yes-always`).
 - **Kiro CLI** documents `--trust-all-tools` for 2.x; its 3.x line moves to structured permission files. If the shortcut stops working, edit the one line in [`registry/clis.tsv`](registry/clis.tsv).
 - **Cursor Agent** `--force` allows commands unless explicitly denied; it is Cursor's closest equivalent.

@@ -3,6 +3,7 @@
 claude|cc|Claude Code|claude|--dangerously-skip-permissions|npm i -g @anthropic-ai/claude-code|https://docs.claude.com/en/docs/claude-code
 codex|cx|OpenAI Codex CLI|codex|--dangerously-bypass-approvals-and-sandbox|npm i -g @openai/codex|https://github.com/openai/codex
 gemini|ge|Gemini CLI|gemini|--yolo|npm i -g @google/gemini-cli|https://github.com/google-gemini/gemini-cli
+antigravity|ag|Antigravity CLI|agy|--dangerously-skip-permissions|irm https://antigravity.google/cli/install.ps1 \| iex  (Windows)  or  curl -fsSL https://antigravity.google/cli/install.sh \| bash|https://antigravity.google
 copilot|co|GitHub Copilot CLI|copilot|--yolo|npm i -g @github/copilot|https://github.com/github/copilot-cli
 cursor|cu|Cursor Agent|cursor-agent|--force|curl https://cursor.com/install -fsS \| bash|https://cursor.com/cli
 opencode|oc|OpenCode|opencode|--auto|npm i -g opencode-ai|https://opencode.ai
