@@ -13,7 +13,7 @@
 
 **Two letters. Zero prompts. Every AI CLI.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-b86bff?style=flat-square)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-b86bff?style=flat-square)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-PowerShell%205.1%20%7C%207-4de1ff?style=flat-square&logo=windows&logoColor=white)](#-install)
 [![macOS](https://img.shields.io/badge/macOS-bash%20%7C%20zsh-ff5fa2?style=flat-square&logo=apple&logoColor=white)](#-install)
 [![Linux](https://img.shields.io/badge/Linux%20%7C%20WSL-bash%20%7C%20zsh%20%7C%20fish-ffd479?style=flat-square&logo=linux&logoColor=black)](#-install)
@@ -224,4 +224,4 @@ Issues and PRs welcome, especially for new CLIs and upstream flag changes. CI ru
 
 ## 📄 License
 
-[MIT](LICENSE)
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): MIT-style terms for everyone except Anthropic, PBC; see [the-shop/mitnc](https://github.com/the-shop/mitnc).
